@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Genius - Jogo da Memória</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <!-- CABEÇALHO -->
+        <header class="game-header">
+
+            <div>
+                <h1>GENIUS</h1>
+                <p>Memorize. Repita. Vença.</p>
+            </div>
+
+            <div class="score-board">
+
+                <div class="score-item">
+                    <span>RODADA</span>
+                    <strong id="round">0</strong>
+                </div>
+
+                <div class="score-item">
+                    <span>PONTOS</span>
+                    <strong id="score">0</strong>
+                </div>
+
+                <div class="score-item">
+                    <span>RECORDE</span>
+                    <strong id="highScore">0</strong>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ÁREA PRINCIPAL -->
+        <section class="game-area">
+
+            <!-- PAINEL LATERAL -->
+            <aside class="control-panel">
+
+                <h2>Configurações</h2>
+
+                <label for="gameMode">
+                    Modo de jogo
+                </label>
+
+                <select id="gameMode">
+
+                    <option value="1">
+                        Modo 1 - Clássico
+                    </option>
+
+                    <option value="2">
+                        Modo 2 - Velocidade
+                    </option>
+
+                    <option value="3">
+                        Modo 3 - Desafio
+                    </option>
+
+                </select>
+
+
+                <label for="difficulty">
+                    Nível de dificuldade
+                </label>
+
+                <select id="difficulty">
+
+                    <option value="10">
+                        Nível 1 - 10 segundos
+                    </option>
+
+                    <option value="7">
+                        Nível 2 - 7 segundos
+                    </option>
+
+                    <option value="5">
+                        Nível 3 - 5 segundos
+                    </option>
+
+                    <option value="3">
+                        Nível 4 - 3 segundos
+                    </option>
+
+                </select>
+
+
+                <div class="timer-container">
+
+                    <span>TEMPO</span>
+
+                    <div class="timer-bar">
+
+                        <div
+                            id="timerProgress"
+                            class="timer-progress">
+                        </div>
+
+                    </div>
+
+                    <strong id="timerText">
+                        10
+                    </strong>
+
+                </div>
+
+
+                <div class="status-box">
+
+                    <span id="status">
+                        Pressione iniciar
+                    </span>
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <button
+                        id="startButton"
+                        class="action-button start">
+                        ▶ Iniciar
+                    </button>
+
+                    <button
+                        id="pauseButton"
+                        class="action-button pause">
+                        ⏸ Pausar
+                    </button>
+
+                    <button
+                        id="newGameButton"
+                        class="action-button new-game">
+                        ↻ Novo jogo
+                    </button>
+
+                </div>
+
+            </aside>
+
+
+            <!-- GENIUS -->
+            <section class="genius-wrapper">
+
+                <div class="genius">
+
+                    <!-- CENTRO -->
+                    <div class="genius-center">
+
+                        <div class="logo">
+                            GENIUS
+                        </div>
+
+                        <div
+                            id="centerLight"
+                            class="center-light">
+                        </div>
+
+                        <div class="center-text">
+                            <span id="centerMessage">
+                                PRONTO?
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOTÕES -->
+                    <button
+                        class="genius-button green"
+                        data-color="green"
+                        aria-label="Verde">
+                    </button>
+
+                    <button
+                        class="genius-button red"
+                        data-color="red"
+                        aria-label="Vermelho">
+                    </button>
+
+                    <button
+                        class="genius-button yellow"
+                        data-color="yellow"
+                        aria-label="Amarelo">
+                    </button>
+
+                    <button
+                        class="genius-button blue"
+                        data-color="blue"
+                        aria-label="Azul">
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- RODAPÉ -->
+        <footer>
+
+            <p>
+                Genius Web Edition
+            </p>
+
+            <span>
+                Memorize a sequência e repita sem errar.
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- MODAL GAME OVER -->
+    <div
+        id="gameOverModal"
+        class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2>GAME OVER</h2>
+
+            <p>
+                Você chegou até a rodada
+                <strong id="finalRound">0</strong>
+            </p>
+
+            <p>
+                Pontuação:
+                <strong id="finalScore">0</strong>
+            </p>
+
+            <button
+                id="restartModalButton"
+                class="action-button start">
+                Jogar novamente
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
